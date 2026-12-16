@@ -1,42 +1,62 @@
+/* Dynamically pull colors from Wallust */
+@import url("/home/derilkarf/.cache/wallust/colors-waybar.css");
+
 * {
-	background-image: none;
-	box-shadow: none;
+    background-image: none;
+    box-shadow: none;
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 14px;
+    font-weight: bold;
 }
 
 window {
-	background-color: rgba(12, 12, 12, 0.9);
+    background-color: alpha(@background, 0.72);
 }
 
 button {
-    border-radius: 20px;
-    border-color: black;
-	text-decoration-color: #FFFFFF;
-    color: #FFFFFF;
-	background-color: #1E1E2E;
-	border-style: solid;
-	border-width: 1px;
-	background-repeat: no-repeat;
-	background-position: center;
-	background-size: 25%;
+    color: @foreground;
+    background-color: alpha(@background, 0.84);
+    border: 2px solid alpha(@color8, 0.35);
+    border-radius: 16px;
+    margin: 12px;
+
+    background-repeat: no-repeat;
+    background-position: center 42%;
+    background-size: 22%;
+
+    /* Hindari animasi margin agar tidak memicu layout reflow GTK */
+    transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
-button:focus, button:active, button:hover {
-	background-color: #313244;
-	outline-style: none;
+button:focus,
+button:active,
+button:hover {
+    background-color: alpha(@color4, 0.22);
+    border-color: @color4;
+    color: @foreground;
+    outline-style: none;
+}
+
+#shutdown:focus,
+#shutdown:hover,
+#reboot:focus,
+#reboot:hover {
+    border-color: @color1;
+    background-color: alpha(@color1, 0.32);
 }
 
 #lock {
-    background-image: image(url("/usr/share/wlogout/icons/lock.png"), url("/usr/share/wlogout/icons/lock.png"));
+    background-image: image(url("/usr/share/wlogout/icons/lock.png"));
 }
 
 #logout {
-    background-image: image(url("/usr/share/wlogout/icons/logout.png"), url("/usr/share/wlogout/icons/logout.png"));
-}
-
-#shutdown {
-    background-image: image(url("/usr/share/wlogout/icons/shutdown.png"), url("/usr/share/wlogout/icons/shutdown.png"));
+    background-image: image(url("/usr/share/wlogout/icons/logout.png"));
 }
 
 #reboot {
-    background-image: image(url("/usr/share/wlogout/icons/reboot.png"), url("/usr/share/wlogout/icons/reboot.png"));
+    background-image: image(url("/usr/share/wlogout/icons/reboot.png"));
+}
+
+#shutdown {
+    background-image: image(url("/usr/share/wlogout/icons/shutdown.png"));
 }

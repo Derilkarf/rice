@@ -1,85 +1,110 @@
 #![enable(implicit_some)]
 #![enable(unwrap_newtypes)]
 #![enable(unwrap_variant_newtypes)]
+// Natural Everforest-inspired transparent theme for Kitty + rmpc 0.12
 (
     default_album_art_path: None,
-    draw_borders: false,
+    draw_borders: true,
     show_song_table_header: false,
-
-    symbols: (
-        song: "🎵",
-        dir: "📁",
-        playlist: "🎼",
-        marker: "\u{e0b0}",
-    ),
-
-    layout: Split(
-        direction: Vertical,
-        panes: [
-            (pane: Pane(Header), size: "1"),
-            (pane: Pane(TabContent), size: "100%"),
-            (pane: Pane(ProgressBar), size: "1"),
-        ],
-    ),
-
-    progress_bar: (
-        symbols: ["", "", "⭘", " ", " "],
-        track_style: (),
-        elapsed_style: (),
-        thumb_style: (),
-    ),
-
-    scrollbar: (
-        symbols: ["│", "█", "▲", "▼"],
-        track_style: (),
-        ends_style: (),
-        thumb_style: (),
-    ),
-
+    format_tag_separator: " · ",
     browser_column_widths: [20, 38, 42],
 
-    text_color: None,
+    // Ikon Nerd Font rapi & presisi monospace (ganti emoji yang sering meleset lebarnya)
+    symbols: (
+        song: "󰎆",
+        dir: "󰉋",
+        playlist: "󰲸",
+        marker: "▎",
+        ellipsis: "…",
+    ),
+
+    // Transparan agar menyatu mulus dengan blur & background Kitty
+    text_color: "#d3c6aa",
     background_color: None,
     header_background_color: None,
     modal_background_color: None,
     modal_backdrop: false,
 
+    borders_style: (fg: "#4f585e"),
+    highlight_border_style: (fg: "#83c092"),
+    highlighted_item_style: (fg: "#a7c080", modifiers: "Bold"),
+    current_item_style: (fg: "#272f35", bg: "#a7c080", modifiers: "Bold"),
+    preview_label_style: (fg: "#dbbc7f"),
+    preview_metadata_group_style: (fg: "#83c092", modifiers: "Bold"),
+
     tab_bar: (
-        active_style: (modifiers: "Bold"),
-        inactive_style: (),
+        active_style: (fg: "#272f35", bg: "#a7c080", modifiers: "Bold"),
+        inactive_style: (fg: "#859289"),
     ),
 
-    borders_style: (),
-    highlighted_item_style: (fg: "#c6a0f6", modifiers: "Bold"),
-    current_item_style: (fg: "black", bg: "#b7bdf8", modifiers: "Bold"),
-    highlight_border_style: (fg: "#b7bdf8"),
+    progress_bar: (
+        symbols: ["━", "━", "●", "─", "─"],
+        track_style: (fg: "#4f585e"),
+        elapsed_style: (fg: "#a7c080"),
+        thumb_style: (fg: "#dbbc7f", modifiers: "Bold"),
+        use_track_when_empty: true,
+    ),
+
+    scrollbar: (
+        symbols: ["│", "┃", "▲", "▼"],
+        track_style: (fg: "#3a4248"),
+        ends_style: (fg: "#4f585e"),
+        thumb_style: (fg: "#83c092"),
+    ),
+
+    layout: Split(
+        direction: Vertical,
+        panes: [
+            (
+                pane: Pane(Header),
+                borders: "BOTTOM",
+                border_symbols: Rounded,
+                size: "2",
+            ),
+            (
+                pane: Pane(Tabs),
+                size: "1",
+            ),
+            (
+                pane: Pane(TabContent),
+                borders: "TOP | BOTTOM",
+                border_symbols: Rounded,
+                size: "100%",
+            ),
+            (
+                pane: Pane(ProgressBar),
+                size: "1",
+            ),
+        ],
+    ),
 
     song_table_format: [
         (
             prop: (
                 kind: Property(Artist),
-                style: (),
-                default: (kind: Text("Unknown")),
+                style: (fg: "#dbbc7f"),
+                default: (kind: Text("Unknown"), style: (fg: "#7a8478")),
             ),
-            width: "50%",
-            alignment: Right,
-        ),
-        (
-            prop: (
-                kind: Text("-"),
-                style: (),
-                default: (kind: Text("Unknown")),
-            ),
-            width: "1",
-            alignment: Center,
+            width: "34%",
+            alignment: Left,
         ),
         (
             prop: (
                 kind: Property(Title),
-                style: (),
-                default: (kind: Text("Unknown")),
+                style: (fg: "#d3c6aa"),
+                default: (kind: Property(Filename), style: (fg: "#d3c6aa")),
             ),
-            width: "50%",
+            width: "52%",
+            alignment: Left,
+        ),
+        (
+            prop: (
+                kind: Property(Duration),
+                style: (fg: "#859289"),
+                default: (kind: Text("-"), style: (fg: "#7a8478")),
+            ),
+            width: "14%",
+            alignment: Right,
         ),
     ],
 
@@ -87,35 +112,30 @@
         rows: [
             (
                 left: [
-                    (kind: Text("["), style: (modifiers: "Bold")),
-                    (kind: Property(Status(State)), style: (modifiers: "Bold")),
-                    (kind: Text("]"), style: (modifiers: "Bold")),
+                    (kind: Text(" "), style: ()),
+                    (kind: Property(Status(State)), style: (fg: "#a7c080", modifiers: "Bold")),
+                    (kind: Text(" · "), style: (fg: "#545c62")),
+                    (kind: Property(Status(Elapsed)), style: (fg: "#83c092")),
+                    (kind: Text("/"), style: (fg: "#545c62")),
+                    (kind: Property(Status(Duration)), style: (fg: "#859289")),
                 ],
-
                 center: [
                     (
                         kind: Property(Song(Artist)),
-                        style: (modifiers: "Bold"),
-                        default: (
-                            kind: Text("Unknown"),
-                            style: (modifiers: "Bold"),
-                        ),
+                        style: (fg: "#dbbc7f", modifiers: "Bold"),
+                        default: (kind: Text("rmpc"), style: (fg: "#859289", modifiers: "Bold")),
                     ),
-                    (kind: Text(" - ")),
+                    (kind: Text(" — "), style: (fg: "#545c62")),
                     (
                         kind: Property(Song(Title)),
-                        style: (modifiers: "Bold"),
-                        default: (
-                            kind: Text("No Song"),
-                            style: (modifiers: "Bold"),
-                        ),
+                        style: (fg: "#d3c6aa", modifiers: "Bold"),
+                        default: (kind: Text("No Track"), style: (fg: "#7a8478")),
                     ),
                 ],
-
                 right: [
-                    (kind: Text("Vol: "), style: (modifiers: "Bold")),
-                    (kind: Property(Status(Volume)), style: (modifiers: "Bold")),
-                    (kind: Text("% "), style: (modifiers: "Bold")),
+                    (kind: Text("󰕾 "), style: (fg: "#83c092")),
+                    (kind: Property(Status(Volume)), style: (fg: "#d3c6aa", modifiers: "Bold")),
+                    (kind: Text("% "), style: (fg: "#859289")),
                 ],
             ),
         ],

@@ -1,0 +1,18 @@
+# Wallust v3 configuration — Hyprland Rice
+# Docs: man 5 wallust
+
+backend = "resized"
+color_space = "lab"
+palette = "dark16"
+check_contrast = true
+
+[templates]
+waybar   = { template = 'colors-waybar.css', target = '~/.cache/wallust/colors-waybar.css' }
+kitty    = { template = 'colors-kitty.conf', target = '~/.cache/wallust/colors-kitty.conf' }
+rofi     = { template = 'colors.mine.rasi',  target = '~/.cache/wallust/colors.mine.rasi' }
+hypr     = { template = 'hypr-colors.lua',   target = '~/.cache/wallust/hypr-colors.lua' }
+mako     = { template = 'mako.config',       target = '~/.cache/wallust/mako.config' }
+hyprlock = { template = 'hyprlock.conf',     target = '~/.cache/wallust/hyprlock.conf' }
+btop     = { template = 'btop.theme',        target = '~/.cache/wallust/btop.theme' }
+cava     = { template = 'cava.theme',        target = '~/.cache/wallust/cava.theme' }
+kde      = { template = 'kde-wallust.colors', target = '~/.local/share/color-schemes/WallustKDE.colors' }

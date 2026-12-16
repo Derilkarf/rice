@@ -4,13 +4,21 @@
 (
     address: "127.0.0.1:6600",
     lyrics_dir: "~/Music",
-   theme: "~/.config/rmpc/themes/deril.ron",
+    theme: "~/.config/rmpc/themes/deril.ron",
     browser_song_sort: [Disc, Track, Artist, Title],
     directories_sort: SortFormat(group_by_type: true, reverse: false),
 
+    // Responsif & ringan
+    status_update_interval_ms: 1000,
+    wrap_navigation: true,
+    scrolloff: 3,
+    enable_mouse: true,
+    enable_lyrics_hot_reload: false,
+
+    // Native Kitty graphics protocol + ukuran pas untuk popup/terminal (2-3x lebih cepat)
     album_art: (
-        method: Auto,
-        max_size_px: (width: 1100, height: 1100),
+        method: Kitty,
+        max_size_px: (width: 600, height: 600),
         disabled_protocols: ["http://", "https://"],
         vertical_align: Center,
         horizontal_align: Center,
@@ -38,53 +46,50 @@
         album_date_tags: [Date],
     ),
 
-   cava: (
-       framerate: 60,
-       autosens: true,
-       sensitivity: 100,
-       input: (
-           method: Pipewire,
-           source: "auto",
-           sample_rate: 44100,
-           channels: 2,
-           sample_bits: 16,
-       ),
-   ),    
-
-   tabs: [
-    (
-        name: "Queue",
-        pane: Split(
-            direction: Horizontal,
-            panes: [(size: "60%", pane: Pane(Queue)), (size: "40%", pane: Pane(AlbumArt))],
+    // 30 FPS cukup halus & setengah beban CPU dibanding 60 FPS saat visualizer aktif
+    cava: (
+        framerate: 30,
+        autosens: true,
+        sensitivity: 100,
+        input: (
+            method: Pipewire,
+            source: "auto",
+            sample_rate: 44100,
+            channels: 2,
+            sample_bits: 16,
         ),
     ),
-    (
-        name: "Directories",
-        pane: Pane(Directories),
-    ),
-    (
-        name: "Artists",
-        pane: Pane(Artists),
-    ),
-    (
-        name: "Album Artists",
-        pane: Pane(AlbumArtists),
-    ),
-    (
-        name: "Albums",
-        pane: Pane(Albums),
-    ),
-    (
-        name: "Playlists",
-        pane: Pane(Playlists),
-    ),
-    (
-        name: "Search",
-        pane: Pane(Search),
-    ),
-],
 
+    tabs: [
+        (
+            name: "Queue",
+            pane: Split(
+                direction: Horizontal,
+                panes: [
+                    (size: "58%", pane: Pane(Queue)),
+                    (size: "42%", pane: Pane(AlbumArt)),
+                ],
+            ),
+        ),
+        (
+            name: "Directories",
+            pane: Pane(Directories),
+        ),
+        (
+            name: "Artists",
+            pane: Pane(Artists),
+        ),
+        (
+            name: "Albums",
+            pane: Pane(Albums),
+        ),
+        (
+            name: "Playlists",
+            pane: Pane(Playlists),
+        ),
+        (
+            name: "Search",
+            pane: Pane(Search),
+        ),
+    ],
 )
-
-

@@ -1,14 +1,22 @@
-#!/bin/bash
-# Untuk mengetahui disk & devices yg tersedia
+#!/usr/bin/env bash
+# Deteksi disk eksternal di /run/media/$USER dengan pure bash (0 fork saat idle)
 
 icon=$'\uf287'
+base="/run/media/$USER"
 
-list=$(findmnt -rno TARGET,SOURCE | awk -v p="/run/media/$USER/" 'index($1,p)==1')
-count=$(printf '%s' "$list" | grep -c .)
+shopt -s nullglob
+mounts=("$base"/*)
+shopt -u nullglob
 
-if [ "$count" -gt 0 ]; then
-  tip=$(printf '%s' "$list" | awk '{n=split($1,a,"/"); printf "%s → %s\\n", a[n], $2}')
-  echo "{\"text\":\"$icon $count\",\"tooltip\":\"$tip\",\"class\":\"active\"}"
+count=${#mounts[@]}
+if (( count > 0 )); then
+    tip=""
+    for m in "${mounts[@]}"; do
+        name="${m##*/}"
+        name="${name//\"/\\\"}"
+        tip+="${name}\\n"
+    done
+    printf '{"text":"%s %d","tooltip":"%s","class":"active"}\n' "$icon" "$count" "${tip%\\n}"
 else
-  echo "{\"text\":\"$icon\",\"tooltip\":\"Tidak ada disk eksternal\",\"class\":\"idle\"}"
+    printf '{"text":"%s","tooltip":"Tidak ada disk eksternal","class":"idle"}\n' "$icon"
 fi

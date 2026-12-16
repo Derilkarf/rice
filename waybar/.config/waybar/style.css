@@ -1,65 +1,185 @@
-@import url("/home/derilkarf/.cache/wal/colors-waybar.css");
+@import url("/home/derilkarf/.cache/wallust/colors-waybar.css");
 
-* { 
-    font-family: "JetBrainsMono Nerd Font"; 
-    font-size: 13px; 
-    border: none; 
-    min-height: 0; 
+* {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
 }
 
-window#waybar { 
-    background: alpha(@background, 0.6); 
-    border-radius: 12px; 
-    color: @foreground; 
+window#waybar {
+    background: alpha(@background, 0.72);
+    border: 1px solid alpha(@color4, 0.30);
+    border-radius: 12px;
+    color: @foreground;
 }
 
-#workspaces button { 
-    padding: 0 8px; 
-    color: @color8; 
-    background: transparent; 
+tooltip {
+    background: alpha(@background, 0.92);
+    border: 1px solid alpha(@color4, 0.45);
+    border-radius: 10px;
 }
 
-#workspaces button.active { 
-    color: @background; 
-    background: alpha(@color2, 0.5); 
-    border-radius: 8px; 
+tooltip label {
+    color: @foreground;
+    padding: 4px 6px;
 }
 
+/* Workspaces */
+#workspaces {
+    margin: 4px 4px 4px 6px;
+    padding: 0 2px;
+    background: alpha(@foreground, 0.06);
+    border-radius: 9px;
+}
+
+#workspaces button {
+    color: @color8;
+    background: transparent;
+    padding: 2px 9px;
+    margin: 2px;
+    border-radius: 7px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#workspaces button:hover {
+    color: @foreground;
+    background: alpha(@color4, 0.20);
+}
+
+#workspaces button.active {
+    color: @background;
+    background: alpha(@color4, 0.90);
+    font-weight: 700;
+}
+
+#workspaces button.urgent {
+    color: @background;
+    background: @color1;
+}
+
+/* Modules umum */
+#mpd,
+#clock,
+#cpu,
+#memory,
+#pulseaudio,
+#backlight,
+#network,
+#battery,
+#custom-devices,
+#tray,
+#custom-exit {
+    padding: 2px 10px;
+    margin: 4px 2px;
+    border-radius: 8px;
+    background: alpha(@foreground, 0.05);
+    color: @foreground;
+    transition: background-color 0.15s ease;
+}
+
+#mpd:hover,
+#clock:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#network:hover,
+#custom-devices:hover,
+#custom-exit:hover {
+    background: alpha(@color4, 0.20);
+}
+
+/* Center clock highlight */
+#clock {
+    padding: 2px 14px;
+    background: alpha(@color5, 0.18);
+    color: @foreground;
+    font-weight: 700;
+}
+
+/* Accent colors untuk visual hierarchy */
+#mpd {
+    color: @color4;
+}
+
+#mpd.disconnected,
+#mpd.stopped {
+    color: @color8;
+}
+
+#cpu {
+    color: @color6;
+}
+
+#memory {
+    color: @color5;
+}
+
+#pulseaudio {
+    color: @color4;
+}
+
+#pulseaudio.muted {
+    color: @color8;
+}
+
+#backlight {
+    color: @color3;
+}
+
+#network {
+    color: @color6;
+}
+
+#network.disconnected {
+    color: @color8;
+}
+
+/* External devices */
 #custom-devices.idle {
-    opacity: 0.5;
+    color: @color8;
+    opacity: 0.65;
 }
 
 #custom-devices.active {
+    color: @color3;
     border-bottom: 2px solid @color3;
 }
 
-#cpu, #memory, #pulseaudio, #backlight, #network, #battery, #clock, #mpd, #custom-exit, #custom-devices { 
-    padding: 0 10px; 
-    font-size: 16px;
-} 
-
-/* ==========================================================
-   BAGIAN BATERAI: Peringatan & Animasi
-   ========================================================== */
-
-#battery.warning {
-    /* Menggunakan warna kuning/aksen Pywal untuk baterai < 30% */
-    color: @color3; 
+/* Battery */
+#battery {
+    color: @foreground;
 }
 
-#battery.critical {
-    /* Menggunakan warna merah Pywal untuk baterai < 15% */
-    color: @color1; 
-    animation-name: blink;
-    animation-duration: 0.6s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
+#battery.charging,
+#battery.plugged {
+    color: @color6;
 }
 
-/* Animasi kedap-kedip dari merah ke warna teks standar (foreground) */
-@keyframes blink {
-    to {
-        color: @foreground;
+#battery.warning:not(.charging) {
+    color: @color3;
+}
+
+#battery.critical:not(.charging) {
+    color: @background;
+    background: @color1;
+    animation: battery-pulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes battery-pulse {
+    from {
+        opacity: 1;
     }
+    to {
+        opacity: 0.55;
+    }
+}
+
+/* Power menu button */
+#custom-exit {
+    margin-right: 6px;
+    padding: 2px 11px;
+    color: @color4;
+    background: alpha(@color4, 0.14);
 }

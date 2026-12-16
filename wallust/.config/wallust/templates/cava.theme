@@ -1,0 +1,7 @@
+[color]
+gradient = 1
+gradient_color_1 = '{{color1}}'
+gradient_color_2 = '{{color4}}'
+gradient_color_3 = '{{color5}}'
+gradient_color_4 = '{{color6}}'
+gradient_color_5 = '{{color7}}'

@@ -1,12 +1,35 @@
 font=JetBrainsMono Nerd Font 11
-background-color=#050505dd
-text-color=#e7e5e7
-border-color=#B3AAB0
+background-color=#181A1De6
+text-color=#E9EAEC
+border-color=#818387
 border-size=2
 border-radius=12
-padding=12
-margin=44,16,16,16
-width=340
-default-timeout=5000
+padding=12,14
+outer-margin=46,14,14,14
+margin=0,0,10,0
+width=350
+height=140
 anchor=top-right
 layer=overlay
+
+# Performa & UX notifikasi
+max-visible=4
+max-history=20
+sort=-time
+icons=1
+max-icon-size=40
+markup=1
+actions=1
+default-timeout=5000
+ignore-timeout=0
+format=<b>%s</b>\n%b
+progress-color=over #81838744
+
+[urgency=low]
+border-color=#97989A
+default-timeout=3000
+
+[urgency=high]
+border-color=#6D7377
+background-color=#181A1Df2
+default-timeout=0

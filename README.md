@@ -4,7 +4,7 @@
 
 **CachyOS** · **Hyprland (Lua)** · **Wallust Dynamic Theming** · **GNU Stow**
 
-Personal Hyprland desktop configuration built for performance, clean glassmorphism aesthetics, and one-command reinstalls.
+Personal Hyprland desktop configuration built for performance.
 
 ![Desktop](assets/desktop.png)
 
@@ -126,6 +126,5 @@ Some files live outside `~/.config` or require root (`sudo`) and are intentional
 
 ## System Specs & Environment
 
-- **OS:** CachyOS (Arch-based Linux)
 - **Stack:** Hyprland `0.57.2` (native Lua), Waybar `0.16.0`, Rofi `2.1.2`, Kitty `0.51.1`, Wallust `3.5.2`
 - **Fonts:** `ttf-jetbrains-mono-nerd`, `adwaita-fonts` (Inter)

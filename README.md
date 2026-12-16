@@ -8,10 +8,6 @@ Personal Hyprland desktop configuration built for performance, clean glassmorphi
 
 ![Desktop](assets/desktop.png)
 
-**[▶ Watch Showcase Video (`showcase.mp4`)](assets/showcase.mp4)**
-
-<!-- Tips: Untuk video player inline langsung di GitHub, drag assets/showcase.mp4 ke editor README di github.com lalu ganti baris link di atas dengan URL https://github.com/user-attachments/assets/... yang muncul -->
-
 </div>
 
 ---
@@ -21,6 +17,16 @@ Personal Hyprland desktop configuration built for performance, clean glassmorphi
 | Terminal (`kitty`) | App Launcher (`rofi`) | Power Menu (`wlogout`) |
 | :---: | :---: | :---: |
 | ![Kitty Terminal](assets/kitty.png) | ![Rofi Launcher](assets/rofi.png) | ![Wlogout Power Menu](assets/wlogout.png) |
+
+---
+
+## Showcase
+
+<div align="center">
+
+![Hyprland Rice Showcase](assets/showcase.gif)
+
+</div>
 
 ---
 
